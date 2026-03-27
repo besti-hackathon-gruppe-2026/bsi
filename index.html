@@ -2,11 +2,10 @@
 <html>
   <head>
     <meta charset="utf-8">
-    <title>Beispielraum</title>
+    <title>Interaktiver Raum</title>
     <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
 
     <script>
-      // Klickbarer Würfel
       AFRAME.registerComponent('click-box', {
         init: function () {
           this.el.addEventListener('click', () => {
@@ -14,7 +13,6 @@
           });
         }
       });
-
 
       AFRAME.registerComponent('door', {
         init: function () {
@@ -24,7 +22,6 @@
         }
       });
 
-    
       AFRAME.registerComponent('color-button', {
         init: function () {
           this.el.addEventListener('click', () => {
@@ -38,8 +35,10 @@
   <body>
     <a-scene>
 
-      <!-- Kamera -->
-      <a-camera position="0 1.6 5"></a-camera>
+      <!-- Kamera + Cursor -->
+      <a-camera position="0 1.6 5">
+        <a-cursor rayOrigin="mouse" color="#FF0000"></a-cursor>
+      </a-camera>
 
       <!-- Licht -->
       <a-light type="ambient" intensity="0.7"></a-light>
