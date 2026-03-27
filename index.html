@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Beispielraum</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+    <script>
+      // Klickbarer Würfel
+      AFRAME.registerComponent('click-box', {
+        init: function () {
+          this.el.addEventListener('click', () => {
+            alert('Du hast den Würfel angeklickt!');
+          });
+        }
+      });
+
+
+      AFRAME.registerComponent('door', {
+        init: function () {
+          this.el.addEventListener('click', () => {
+            this.el.setAttribute('rotation', '0 90 0');
+          });
+        }
+      });
+
+    
+      AFRAME.registerComponent('color-button', {
+        init: function () {
+          this.el.addEventListener('click', () => {
+            this.el.setAttribute('color', 'red');
+          });
+        }
+      });
+    </script>
+  </head>
+
+  <body>
+    <a-scene>
+
+      <!-- Kamera -->
+      <a-camera position="0 1.6 5"></a-camera>
+
+      <!-- Licht -->
+      <a-light type="ambient" intensity="0.7"></a-light>
+      <a-light type="directional" position="0 10 5"></a-light>
+
+      <!-- Boden -->
+      <a-plane rotation="-90 0 0" width="20" height="20" color="#7BC8A4"></a-plane>
+
+      <!-- Würfel -->
+      <a-box position="-2 1 -3" color="blue" click-box></a-box>
+
+      <!-- Tür -->
+      <a-box position="0 1 -5" depth="0.1" height="2" width="1" color="brown" door></a-box>
+
+      <!-- Button -->
+      <a-sphere position="2 1 -3" radius="0.5" color="green" color-button></a-sphere>
+
+    </a-scene>
+  </body>
+</html>
